@@ -12,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -29,15 +28,13 @@ public class UserEntryService {
 
     private static final PasswordEncoder passwordEncoder =new BCryptPasswordEncoder() ;
 
-    public boolean saveNewUser(UserEntry userEntry){
+    public void saveNewUser(UserEntry userEntry){
       try{
           userEntry.setPassword(passwordEncoder.encode(userEntry.getPassword()));
           userEntry.setRoles(Arrays.asList("USER"));
           userEntryRepository.save(userEntry);
-          return true;
       }catch(Exception e){
           log.info("fattttth");
-          return false;
       }
     }
 

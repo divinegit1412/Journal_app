@@ -3,6 +3,8 @@ import com.divine.jouranalApp.entity.JournalEntry;
 import com.divine.jouranalApp.entity.UserEntry;
 import com.divine.jouranalApp.service.JournalEntryService;
 import com.divine.jouranalApp.service.UserEntryService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/journal")
+@Tag(name = "Journal Entries", description = "CRUD operations for journals")
 public class JournalEntryControllerV2 {
 
    @Autowired
@@ -26,6 +29,7 @@ public class JournalEntryControllerV2 {
    private UserEntryService userEntryService;
 
     @GetMapping
+    @Operation(summary = "All entries of user", description = "Returns all the Journal entries of the user Loggedin.")
     public ResponseEntity<?> getAllJouranlEntriesofUser(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
@@ -39,6 +43,7 @@ public class JournalEntryControllerV2 {
     }
 
     @PostMapping
+    @Operation(summary = "Create Entry", description = "Create a new journal entry for loggedin user")
     public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry myEntry ) {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -54,6 +59,7 @@ public class JournalEntryControllerV2 {
 
 
     @GetMapping("/id/{myId}")
+    @Operation(summary = "Get Entry By ID", description = "Returns the entry of user of any particular ID")
     public ResponseEntity<JournalEntry> getJournalEntryById(@PathVariable ObjectId myId){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
@@ -71,6 +77,7 @@ public class JournalEntryControllerV2 {
 
     }
     @DeleteMapping("/id/{myId}")
+    @Operation(summary = "Delete Entry By ID", description = "Delete particular jouranl entry of user by ID")
     public ResponseEntity<Void> deleteJournalEntryById(
             @PathVariable ObjectId myId) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -80,6 +87,7 @@ public class JournalEntryControllerV2 {
     }
 
     @PutMapping("/id/{myId}")
+    @Operation(summary = "Update Entry By Id", description = "Update the journal entry by ID")
     public ResponseEntity<?> updateJournalEntryByid(
             @PathVariable ObjectId myId ,
             @RequestBody JournalEntry newEntry) {
