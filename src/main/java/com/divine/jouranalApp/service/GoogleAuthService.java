@@ -1,20 +1,22 @@
 package com.divine.jouranalApp.service;
 
 
+import com.divine.jouranalApp.entity.UserEntry;
+import com.divine.jouranalApp.repository.UserEntryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
-
-import java.security.PrivateKey;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 public class GoogleAuthService {
@@ -27,6 +29,12 @@ public class GoogleAuthService {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    private UserEntryRepository userEntryRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder ;
 
     public ResponseEntity<Map> sync(String code){
 
@@ -55,9 +63,16 @@ public class GoogleAuthService {
 
         return restTemplate.getForEntity(userInfoUrl, Map.class);
 
+    }
 
+    public void createAccount(String email){
 
-
+        UserEntry userEntry = new UserEntry();
+        userEntry.setEmail(email);
+        userEntry.setUsername(email);
+        userEntry.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));
+        userEntry.setRoles(List.of("USER"));
+        userEntryRepository.save(userEntry);
     }
 
 
