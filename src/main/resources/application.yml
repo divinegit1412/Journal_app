@@ -1,0 +1,37 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          client-id: ${GOOGLE_CLIENT_ID}
+          client-secret: ${GOOGLE_CLIENT_SECRET}
+  redis:
+    host: redis-14565.c212.ap-south-1-1.ec2.cloud.redislabs.com
+    port: 14565
+    password: 7zf72GurMTP1yF96Z7VfitKE8M0cEvRk
+  data:
+    mongodb:
+      uri: mongodb+srv://mradulwarathe:4lQSBTl0mgoxfhyZ@cluster0.covklnz.mongodb.net/journaldb?retryWrites=true&w=majority
+      database: journaldb
+      auto-index-creation: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: mradulcloudboost@gmail.com
+    password: jjkd jbkj xzdc wqyu
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8081
+  servlet:
+    context-path: /journal
+
+weather:
+  api:
+    key: eb459b0b52e33c54efaa173fc4e2c92f
