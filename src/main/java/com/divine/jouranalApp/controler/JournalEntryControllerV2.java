@@ -1,4 +1,6 @@
 package com.divine.jouranalApp.controler;
+import com.divine.jouranalApp.dto.JournalDto;
+import com.divine.jouranalApp.dto.UserDTO;
 import com.divine.jouranalApp.entity.JournalEntry;
 import com.divine.jouranalApp.entity.UserEntry;
 import com.divine.jouranalApp.service.JournalEntryService;
@@ -28,18 +30,28 @@ public class JournalEntryControllerV2 {
    @Autowired
    private UserEntryService userEntryService;
 
+
+
     @GetMapping
-    @Operation(summary = "All entries of user", description = "Returns all the Journal entries of the user Loggedin.")
-    public ResponseEntity<?> getAllJouranlEntriesofUser(){
+    public ResponseEntity<?> getAllJouranlEntriesofUser() {
+
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
-        UserEntry userEntry = userEntryService.findbyUsername(username);
-        List<JournalEntry> all = userEntry.getJournal_entries();
-        if(all !=  null && !all.isEmpty()){
-            return new ResponseEntity<>(all , HttpStatus.OK);
-        }
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
+        UserEntry userEntry = userEntryService.findbyUsername(username);
+
+        List<JournalEntry> all = userEntry.getJournal_entries();
+
+        if (all != null && !all.isEmpty()) {
+
+            List<JournalDto> response = all.stream()
+                    .map(JournalDto::new)
+                    .toList();
+
+            return ResponseEntity.ok(response);
+        }
+
+        return ResponseEntity.notFound().build();
     }
 
     @PostMapping
@@ -108,5 +120,7 @@ public class JournalEntryControllerV2 {
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+
 
 }

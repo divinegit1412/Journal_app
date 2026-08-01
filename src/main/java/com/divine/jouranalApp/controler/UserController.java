@@ -60,4 +60,10 @@ public class UserController {
         userEntryRepository.deleteByUsername( authentication.getName());
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+
+    @GetMapping("/username")
+    public ResponseEntity<String> fetchUsername(Authentication authentication) {
+        String username = authentication.getName();
+        return ResponseEntity.ok(username);
+    }
 }

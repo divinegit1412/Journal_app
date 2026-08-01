@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @Document(collection = "journal_entries")
 public class JournalEntry {
 
+
     @Id
     private ObjectId id;
      @NonNull

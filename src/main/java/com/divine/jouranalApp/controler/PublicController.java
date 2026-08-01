@@ -52,7 +52,6 @@ public class PublicController {
         newUserEntity.setPassword(userDto.getPassword());
         newUserEntity.setUsername(userDto.getUsername());
         newUserEntity.setSentimentAnalysis(userDto.isSentimentAnalysis());
-
         // 3. Save the Entity
         userEntryService.saveNewUser(newUserEntity);
 
@@ -62,6 +61,7 @@ public class PublicController {
     @PostMapping("/login")
     @Operation(summary = "User Login", description = "Authenticates a user and returns a JWT token.")
     public ResponseEntity<String> login(@RequestBody UserDTO userDto) {
+        System.out.println(userDto.getUsername());
         try {
             // Using userDto instead of userEntry here
             authenticationManager.authenticate(
@@ -73,9 +73,11 @@ public class PublicController {
 
             return new ResponseEntity<>(jwt, HttpStatus.OK);
 
-        } catch (Exception e) {
-            log.error("Exception occurred while creating authentication token ", e);
-            return new ResponseEntity<>("Incorrect username or password", HttpStatus.UNAUTHORIZED);
+
+        }
+        catch (Exception e) {
+            log.error("Login failed for user: {}", userDto.getUsername(), e);
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.UNAUTHORIZED);
+        }
         }
     }
-}
